@@ -26,7 +26,15 @@ only removes that player's own entropy contribution.
 `draw` runs once the reveal window closes. It folds every revealed seed into an
 accumulator seeded with `block.prevrandao`, takes the result modulo the player
 count, and records the winner. `claim` pays the whole balance to that address
-in a single transfer.
+in a single transfer. When nobody revealed, the first slot is selected so the
+pot is never stranded in the contract.
+
+## Known limits
+
+Validator influence over `block.prevrandao` is bounded but non-zero. With a
+small reveal set the accumulator is cheap to grind, so this is a toy for
+low-value pots rather than a production randomness source. The player cap of
+128 keeps the draw loop inside one block.
 
 ## Test surface
 
